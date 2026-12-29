@@ -6,7 +6,7 @@ Find out whether a Cohesity cluster that you manage can run on IBM Cloud, then s
 
 [Download the editable diagram](images/index.drawio.svg). Bold labels are the sections of this page. Callout 1 is start here. Callout 2 is tutorials. Callout 3 is plan a cluster. Callout 4 is protect, archive and isolate. Callout 5 is reference.
 
-Self-managed means that you, or IBM as a service provider, run the Cohesity software on your own infrastructure. IBM sells the same software as Defender Data Protect, which the [Defender set](../defender/index.md) covers. IBM Cloud Backup and Recovery, the Cohesity-run SaaS model, is in the [IBM Cloud Backup and Recovery set](../brs/index.md).
+Self-managed means that you, or IBM as a service provider, run the Cohesity software on your own infrastructure. IBM sells the same software as Defender Data Protect, which the [Defender set](../defender/index.md) covers. IBM Cloud Backup and Recovery, the service that IBM runs with Cohesity software inside, is in the [IBM Cloud Backup and Recovery set](../brs/index.md).
 
 ## Start here
 

@@ -4,7 +4,7 @@ IBM's migration tool copies files from a Classic server to a VPC server through 
 
 ![The migration tool backs up files from a Classic server through Backup and Recovery and restores them to a VPC server.](images/assess-the-classic-to-vpc-migration-tool.drawio.svg)
 
-[Download the editable diagram](images/assess-the-classic-to-vpc-migration-tool.drawio.svg). Bold labels are what the tool creates. Callout 1 is migration tool on a Tool server. Callout 2 is vPC server copy.
+[Download the editable diagram](images/assess-the-classic-to-vpc-migration-tool.drawio.svg). Bold labels are what the tool creates. Callout 1 is migration tool on a Tool server. Callout 2 is VPC server copy.
 
 Read this page before you decide to use the tool. The tool is IBM's `brs-classic-to-vpc-migration-releases` repository, tag `v5.0.0`. Facts here come from its documents and Terraform files and from runs of it for Linux and Windows files.
 

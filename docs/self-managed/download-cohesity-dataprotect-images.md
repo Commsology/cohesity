@@ -4,7 +4,7 @@ Find the Cohesity DataProtect 7.4.1 packages, their public links and checksums, 
 
 ![Where the Cohesity images come from. The diagram shows: Cohesity public links and checksums; Download worker in the bucket region; KVM host, OpenShift or VPC server.](images/download-cohesity-dataprotect-images.drawio.svg)
 
-[Download the editable diagram](images/download-cohesity-dataprotect-images.drawio.svg). Bold labels are where an image is pulled and where it goes. Callout 1 is Cohesity public links and checksums. Callout 2 is download worker in the bucket region. Callout 3 is kVM host, OpenShift or VPC server.
+[Download the editable diagram](images/download-cohesity-dataprotect-images.drawio.svg). Bold labels are where an image is pulled and where it goes. Callout 1 is Cohesity public links and checksums. Callout 2 is download worker in the bucket region. Callout 3 is KVM host, OpenShift or VPC server.
 
 ## Terms used in this page
 

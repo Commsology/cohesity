@@ -6,6 +6,8 @@ Find which Cohesity-based backup products worked on IBM Cloud, which failed, and
 
 [Download the editable diagram](images/findings.drawio.svg). Bold labels are the four areas tested. Callout 1 is IBM Cloud Backup and Recovery. Callout 2 is Defender Data Protect. Callout 3 is Cyber Vault (Beta). Callout 4 is self-managed Cohesity DataProtect cluster.
 
+The tests ran from September to November 2026. The lab's servers and clusters have since been deleted, and no new tests are being run (28 December 2026).
+
 The tests used Cohesity DataProtect 7.4.1, the same build as IBM Storage Defender Data Protect, unless a row names another version. A result of pass means the data was compared after the restore, not only that the job reported success.
 
 ## Terms used on this page
@@ -67,7 +69,7 @@ Table 2. Results for Defender Data Protect. See [IBM Storage Defender Data Prote
 | Restore from the vault to the same cluster and to a second cluster | Passed for Linux, Windows and SQL Server. Oracle on a second cluster stalled. |
 | Attack, delete the cluster, rebuild from the vault alone | Passed for Windows, SQL Server and Linux (with the hard-link gap). Failed for Oracle and for OpenShift VMs. |
 | The vault's own claims | The data stayed locked when a Defender administrator deleted the archive and the target. A write window also blocked reads and lists. Denied requests left no audit event. A delete of a vault that held locked data was accepted and then stuck in `deleting`. |
-| Lock length | Defender locked the archive for 18 days when the policy said 1 day. Nothing can shorten a compliance lock. |
+| Lock length | With a policy of 1 day, Defender locked the archive for 18 days in one run and for 9 to 15 days in a later run. Nothing can shorten a compliance lock. |
 
 Table 3. Results for the Cyber Vault. See [IBM Cloud Cyber Vault (Beta)](cyber-vault/index.md).
 

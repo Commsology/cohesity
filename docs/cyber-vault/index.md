@@ -57,7 +57,7 @@ The Defender pages that build the clusters and protection groups are on the [Sto
 
 - A cluster that holds only the read key found every archived group.
 - A rebuild on a new cluster worked for Windows files, SQL Server and Linux files. It did not work for Oracle and for OpenShift virtual machines.
-- The vault holds archive data chunks locked for 9 to 15 days when the archive retention is 1 day. Read the real lock dates from the bucket before you plan a delete.
+- The vault holds archive data chunks locked for longer than the archive retention: with a retention of 1 day, 18 days in one run and 9 to 15 days in a later run. Read the real lock dates from the bucket before you plan a delete.
 
 ## Where these come from
 

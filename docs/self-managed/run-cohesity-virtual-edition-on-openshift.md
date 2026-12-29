@@ -4,7 +4,7 @@ What Cohesity's OpenShift guides require to run a 7.4.1 Virtual Edition as OpenS
 
 ![Cohesity Virtual Edition on OpenShift. The diagram shows: ROVS cluster OpenShift Virtualization; Virtual Edition VM 7.4.1 image import; Network for VE nodes.](images/run-cohesity-virtual-edition-on-openshift.drawio.svg)
 
-[Download the editable diagram](images/run-cohesity-virtual-edition-on-openshift.drawio.svg). Bold labels are what the guides require. Callout 1 is rOVS cluster OpenShift Virtualization. Callout 2 is virtual Edition VM 7.4.1 image import. Callout 3 is network for VE nodes.
+[Download the editable diagram](images/run-cohesity-virtual-edition-on-openshift.drawio.svg). Bold labels are what the guides require. Callout 1 is ROVS cluster OpenShift Virtualization. Callout 2 is Virtual Edition VM 7.4.1 image import. Callout 3 is network for VE nodes.
 
 ## Terms used in this page
 

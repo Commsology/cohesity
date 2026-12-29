@@ -4,7 +4,7 @@ Cohesity CST 7.5.0 is Cohesity's packaging of Storware and protects OpenStack, n
 
 ![Cohesity CST and what it protects. The diagram shows: Cohesity CST 7.5.0 Storware package; OpenStack protected; OpenShift not protected.](images/check-cohesity-cst-before-choosing-it-for-openshift.drawio.svg)
 
-[Download the editable diagram](images/check-cohesity-cst-before-choosing-it-for-openshift.drawio.svg). Bold labels are what CST is and what it protects. Callout 1 is Cohesity CST 7.5.0 Storware package. Callout 2 is openStack protected. Callout 3 is openShift not protected.
+[Download the editable diagram](images/check-cohesity-cst-before-choosing-it-for-openshift.drawio.svg). Bold labels are what CST is and what it protects. Callout 1 is Cohesity CST 7.5.0 Storware package. Callout 2 is OpenStack protected. Callout 3 is OpenShift not protected.
 
 ## Terms used in this page
 

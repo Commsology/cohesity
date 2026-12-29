@@ -4,7 +4,7 @@ Build the servers, hosts and cluster access that the Cohesity tutorials protect:
 
 ![Lab servers the Cohesity tutorials protect. The diagram shows: Linux server; Windows and SQL Server; Oracle server; KVM host; OpenShift VMs.](images/index.drawio.svg)
 
-[Download the editable diagram](images/index.drawio.svg). Bold labels are the servers and hosts these pages build. Callout 1 is Linux server. Callout 2 is Windows and SQL Server. Callout 3 is Oracle server. Callout 4 is kVM host. Callout 5 is openShift VMs.
+[Download the editable diagram](images/index.drawio.svg). Bold labels are the servers and hosts these pages build. Callout 1 is Linux server. Callout 2 is Windows and SQL Server. Callout 3 is Oracle server. Callout 4 is KVM host. Callout 5 is OpenShift VMs.
 
 Every other tutorial set needs something from this set: a VPC, a server with test data, a bare metal KVM host, or an OpenShift Virtualization cluster with test VMs. Each page builds one piece and ends with checks that a later tutorial relies on.
 

@@ -4,7 +4,7 @@ Register a Red Hat OpenShift Virtualization Service (ROVS) cluster in IBM Cloud 
 
 ![A service account token registers a ROVS cluster as a source. After a refresh the instance lists a VM, and a paused protection group is created for it.](images/register-a-rovs-cluster-and-protect-its-vms.drawio.svg)
 
-[Download the editable diagram](images/register-a-rovs-cluster-and-protect-its-vms.drawio.svg). Bold labels are what this page creates. Callout 1 is service account and token. Callout 2 is rOVS cluster registered as a source. Callout 3 is paused protection group for one VM.
+[Download the editable diagram](images/register-a-rovs-cluster-and-protect-its-vms.drawio.svg). Bold labels are what this page creates. Callout 1 is service account and token. Callout 2 is ROVS cluster registered as a source. Callout 3 is paused protection group for one VM.
 
 By the end of this tutorial you will have:
 

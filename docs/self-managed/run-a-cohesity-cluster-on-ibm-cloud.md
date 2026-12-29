@@ -4,7 +4,7 @@ A Cohesity cluster on IBM Cloud VPC virtual servers is not supported. This page 
 
 ![Routes to run Cohesity on IBM Cloud. The diagram shows: VPC bare metal RHEL KVM, VE; VMware on IBM Cloud VE for ESXi; ROVS cluster VE on OpenShift; VPC virtual server not supported.](images/run-a-cohesity-cluster-on-ibm-cloud.drawio.svg)
 
-[Download the editable diagram](images/run-a-cohesity-cluster-on-ibm-cloud.drawio.svg). Bold labels are the four routes; callout 4 is not supported. Callout 1 is vPC bare metal RHEL KVM, VE. Callout 2 is vMware on IBM Cloud VE for ESXi. Callout 3 is rOVS cluster VE on OpenShift. Callout 4 is vPC virtual server not supported.
+[Download the editable diagram](images/run-a-cohesity-cluster-on-ibm-cloud.drawio.svg). Bold labels are the four routes; callout 4 is not supported. Callout 1 is VPC bare metal RHEL KVM, VE. Callout 2 is VMware on IBM Cloud VE for ESXi. Callout 3 is ROVS cluster VE on OpenShift. Callout 4 is VPC virtual server not supported.
 
 ## Terms used in this page
 

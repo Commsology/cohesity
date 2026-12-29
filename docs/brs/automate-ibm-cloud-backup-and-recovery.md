@@ -102,7 +102,6 @@ The Kubernetes connector installs from `oci://icr.io/brs-charts/brs-ds-connector
 - CLI introduction: [https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-backup-recovery-cli-intro](https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-backup-recovery-cli-intro)
 - Endpoints: [https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-endpoints](https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-endpoints)
 - SDK getting started: [https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-sdk-gs](https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-sdk-gs)
-- SDK overview: [https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-baas-overview-sdks](https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-baas-overview-sdks)
 - Terraform: [https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-terraform-using](https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-terraform-using)
 - VPE connection: [https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-vpe-connection](https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-vpe-connection)
 - Deploy a Data Source Connector: [https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-deploy_data_source_connector](https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-deploy_data_source_connector)

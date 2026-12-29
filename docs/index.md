@@ -8,6 +8,8 @@ Learn which Cohesity-based backup products IBM sells, how IBM runs each one, and
 
 This set has four products that share one backup engine from Cohesity. Each product has its own pages. Pick the one that matches who runs the backup software for you.
 
+The tests ran from September to November 2026. The lab's servers and clusters have since been deleted, and no new tests are being run (28 December 2026).
+
 ## Terms used on these pages
 
 - **Cohesity DataProtect:** Cohesity's backup software. You run it as a cluster of one or more nodes.
@@ -46,8 +48,8 @@ Table 2. Where each question is answered.
 
 - IBM Storage, the IBM business unit, resells Cohesity DataProtect as IBM Storage Defender Data Protect. The software is the same.
 - IBM Cloud Backup and Recovery is a separate service. IBM runs it in IBM Cloud regions and manages the Cohesity engine. Cohesity's documents do not name it, so use IBM's documents for IBM-specific facts.
-- A Cohesity cluster on IBM Cloud virtual servers (VSIs) is not supported. The supported places are a Virtual Edition on a Red Hat KVM host on a VPC bare metal server, and a Virtual Edition on VMware.
-- Support dates differ by vendor. IBM ended Data Protect 7.1.2 and 7.2.x on 8 June, while Cohesity still lists 7.1 as long-term support. For Defender, IBM's dates apply.
+- A Cohesity cluster on IBM Cloud virtual servers (VSIs) is not supported. The supported places are a Virtual Edition on a Red Hat KVM host on a VPC bare metal server, and a Virtual Edition on VMware. Cohesity 7.4.1 also added a Virtual Edition for Red Hat OpenShift, but the scope that it supports is not published.
+- Support dates differ by vendor. IBM ended Data Protect 7.1.2 and 7.2.x on 8 June 2026, while Cohesity still lists 7.1 as long-term support. For Defender, IBM's dates apply.
 
 ## Where these come from
 

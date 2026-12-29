@@ -4,7 +4,7 @@ Copy the files of a Classic Linux server to a VPC server with IBM's migration to
 
 ![A Tool server runs IBM migration tool, which backs up a Classic server through the instance and restores the files to a VPC server.](images/migrate-classic-servers-to-vpc-with-the-migration-tool.drawio.svg)
 
-[Download the editable diagram](images/migrate-classic-servers-to-vpc-with-the-migration-tool.drawio.svg). Bold labels are what this page creates. Callout 1 is Classic source server. Callout 2 is tool server migration tool. Callout 3 is vPC server restored copy.
+[Download the editable diagram](images/migrate-classic-servers-to-vpc-with-the-migration-tool.drawio.svg). Bold labels are what this page creates. Callout 1 is Classic source server. Callout 2 is tool server migration tool. Callout 3 is VPC server restored copy.
 
 By the end of this tutorial you will have:
 

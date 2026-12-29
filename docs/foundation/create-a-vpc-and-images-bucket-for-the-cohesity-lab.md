@@ -9,7 +9,7 @@ By the end of this tutorial you will have:
 - an HMAC key and an `rclone` setup that can write to the bucket;
 - a VPC, `cohesity-lab-vpc`, with one subnet, a public gateway for outbound traffic, and no inbound access from the internet.
 
-This tutorial does not download the images. [Download and stage the Cohesity images](../self-managed/index.md) does.
+This tutorial does not download the images. [Stage Cohesity DataProtect images in Cloud Object Storage](../self-managed/stage-cohesity-images-in-cos.md) does.
 
 ![The resource group cohesity-lab-rg holds the Cloud Object Storage instance with its images bucket, the HMAC key, and the VPC cohesity-lab-vpc with the subnet cohesity-lab-staging and a public gateway. The workstation reaches the bucket with rclone.](images/create-a-vpc-and-images-bucket.drawio.svg)
 
@@ -40,9 +40,9 @@ This tutorial does not download the images. [Download and stage the Cohesity ima
 - **Public gateway:** a VPC resource that gives the servers in a subnet outbound internet access. It allows no inbound connections.
 - **Security group:** a set of allow rules attached to a server's network interface.
 
-## Step 1: Sign in and select the region and resource group
+## Step 1: Sign in and select the region
 
-Sign in with the API key from `.env` and target eu-de. The `-g` flag sets the resource group that later commands use. The first run of the next step creates it, so the login may report that the group does not exist yet. Run the login again after step 2.
+Sign in with the API key from `.env` and target eu-de. Step 2 creates the resource group and selects it for later commands.
 
 ```bash
 set -a && . ./.env && set +a
@@ -156,7 +156,7 @@ To delete the lab later, note these limits:
 
 Then go on to:
 
-- [Download and stage the Cohesity images](../self-managed/index.md), which fills the bucket.
+- [Stage Cohesity DataProtect images in Cloud Object Storage](../self-managed/stage-cohesity-images-in-cos.md), which fills the bucket.
 - [Create the lab subnet and a private COS path on IBM Cloud](create-the-lab-subnet-and-a-private-cos-path-on-ibm-cloud.md), which adds the lab subnet, the security group, the private COS path and Key Protect.
 - [Create a Linux server with test data](create-a-linux-server-with-test-data.md).
 

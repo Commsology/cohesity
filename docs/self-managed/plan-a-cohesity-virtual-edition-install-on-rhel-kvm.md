@@ -4,7 +4,7 @@ What Cohesity's RHEL KVM guides and `kvm_install.sh` require for a Virtual Editi
 
 ![Cohesity Virtual Edition on RHEL KVM. The diagram shows: VPC bare metal server RHEL host with KVM; Virtual Edition VMs kvm_install.sh; Multi-node network: VIPs and multicast.](images/plan-a-cohesity-virtual-edition-install-on-rhel-kvm.drawio.svg)
 
-[Download the editable diagram](images/plan-a-cohesity-virtual-edition-install-on-rhel-kvm.drawio.svg). Bold labels are what this page plans. Callout 1 is vPC bare metal server RHEL host with KVM. Callout 2 is virtual Edition VMs kvm_install.sh. Callout 3 is multi-node network: VIPs and multicast.
+[Download the editable diagram](images/plan-a-cohesity-virtual-edition-install-on-rhel-kvm.drawio.svg). Bold labels are what this page plans. Callout 1 is VPC bare metal server RHEL host with KVM. Callout 2 is Virtual Edition VMs kvm_install.sh. Callout 3 is multi-node network: VIPs and multicast.
 
 ## Terms used in this page
 

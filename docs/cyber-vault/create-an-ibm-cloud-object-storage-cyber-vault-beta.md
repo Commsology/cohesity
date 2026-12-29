@@ -153,7 +153,7 @@ ibmcloud resource service-key-delete <VAULT_NAME>-read-key -f
 ibmcloud resource service-key-delete <VAULT_NAME>-write-key -f
 ```
 
-The delete call returned HTTP 202 with `Vault deletion initiated`, and the list showed no vaults 30 seconds later. The two keys and their service IDs stayed until the key delete commands ran.
+The delete call returned HTTP 202 with `Vault deletion initiated`, and the list showed no vaults 30 seconds later. The list leaves out a vault that is still `deleting`, so an empty list does not show that the vault is gone; read the vault by its ID to check. In a run on 26 December 2026, two vaults were still `deleting` 59 minutes after the delete call. The two keys and their service IDs stayed until the key delete commands ran.
 
 - [Add the Cyber Vault Beta to IBM Storage Defender as a target](add-the-cyber-vault-beta-to-storage-defender-as-a-target.md) registers this vault in a Data Protect cluster.
 

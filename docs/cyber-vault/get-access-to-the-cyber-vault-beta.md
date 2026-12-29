@@ -88,7 +88,7 @@ Table 1. The create result for an account that is not on the allow list and one 
 
 Six create attempts with different retention values, network settings and Object Storage instances all failed the same way before the account was on the list. One create worked afterwards.
 
-Delete the test vault with the delete call on the next page. The delete removes the vault but left its two keys and two service IDs, `<VAULT_NAME>-read-key` and `<VAULT_NAME>-write-key`, for at least 4.5 minutes. Delete the keys by hand:
+Delete the test vault with the delete call on the next page. The delete removes the vault from the vault list but left its two keys and two service IDs, `<VAULT_NAME>-read-key` and `<VAULT_NAME>-write-key`, for at least 4.5 minutes. Delete the keys by hand:
 
 ```bash
 ibmcloud resource service-key-delete <VAULT_NAME>-read-key -f

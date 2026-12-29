@@ -145,7 +145,7 @@ If the count is lower than the number of lines in the list, a file is missing or
 
 Delete the instance when you no longer need it, so that nothing is left to bill.
 
-- [Order an IBM Cloud Backup and Recovery instance](order-an-ibm-cloud-backup-and-recovery-instance.md) is the first page of the series, if you start again.
+- [Clean up IBM Cloud Backup and Recovery resources](clean-up-ibm-cloud-backup-and-recovery.md) deletes everything in the right order.
 
 ## Where these come from
 

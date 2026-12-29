@@ -4,7 +4,7 @@ Change the source after a migration, run IBM's migration tool again, stop the to
 
 ![The Classic source is changed, the migration tool is planned and applied again, and the tool is stopped during the restore and started again.](images/repeat-and-restart-a-classic-to-vpc-migration.drawio.svg)
 
-[Download the editable diagram](images/repeat-and-restart-a-classic-to-vpc-migration.drawio.svg). Bold labels are what this page does. Callout 1 is Classic source changed. Callout 2 is migration tool planned again. Callout 3 is vPC copy forced second copy. Callout 4 is tool stopped during the restore, then restarted.
+[Download the editable diagram](images/repeat-and-restart-a-classic-to-vpc-migration.drawio.svg). Bold labels are what this page does. Callout 1 is Classic source changed. Callout 2 is migration tool planned again. Callout 3 is VPC copy forced second copy. Callout 4 is tool stopped during the restore, then restarted.
 
 By the end of this tutorial you will have:
 

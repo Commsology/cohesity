@@ -19,7 +19,7 @@ This is not an IBM or Cohesity product, and IBM and Cohesity do not support or e
 
 ## Status
 
-The pages describe a lab that was run on IBM Cloud from September to November 2026. Each command is tagged with the result it gave and the version it ran against, or marked untested. Trust a tested command for the version named in the page. Check an untested command before you use it. Product versions and IBM Cloud pages change, so check the vendor documentation for anything that matters to you.
+The pages describe a lab that was run on IBM Cloud from September to November 2026. The lab's servers and clusters have since been deleted, and no new tests are being run (28 December 2026). Each command is tagged with the result it gave and the version it ran against, or marked untested. Trust a tested command for the version named in the page. Check an untested command before you use it. Product versions and IBM Cloud pages change, so check the vendor documentation for anything that matters to you.
 
 ## Requirements
 
