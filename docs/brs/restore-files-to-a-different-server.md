@@ -63,7 +63,6 @@ ibmcloud backup-recovery recovery create --name restore-to-other-server --snapsh
 ```
 
 The recovery shows `Running`, then `Succeeded`. It took 27 seconds in the test.
-<!-- ev: cli-restore -->
 
 In the console route:
 
@@ -91,7 +90,6 @@ sed 's#  /data/docs/#  /restore/docs/#' docs-manifest.txt | ssh <SSH_USER>@<ALT_
 ```
 
 Both numbers equal the number of lines in the list. The CLI restore returned 500 and 500. The console restore returned 505 and 505, because the folder held five more files when it was backed up. The restored files are owned by `root` with mode 644, the same as on the first server.
-<!-- ev: check -->
 
 In the console route the list has paths relative to `docs`, so check from inside `/restore`:
 

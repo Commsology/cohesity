@@ -57,7 +57,6 @@ ibmcloud backup-recovery protection-group-run list --id <GROUP_ID> --xibm-tenant
 ```
 
 The list shows two objects: `MSSQLSERVER/labdb` and the host. The full backup of 100,000 rows read 46.3 MB of a logical size of 151 MB, and sent 4.6 MB. The rows hold repeated padding, so they compress well. The data transfer took 5 seconds.
-<!-- ev: full-run -->
 
 ## Step 2: Add rows and run an incremental backup
 
@@ -79,7 +78,6 @@ Table 1. What each run read.
 The incremental run read half of the full amount for about 4.8% more rows. SQL Server tracks changed pages, and the new rows were spread over fresh pages. The exact reason for the size was not found.
 
 A `protection-group-run create` request returned OK once without starting a run. The same request a few minutes later started one at once. Check the run list after every request.
-<!-- ev: incremental-runs -->
 
 ## Step 3: Point the group at a new database ID
 
@@ -93,7 +91,6 @@ ibmcloud backup-recovery protection-group update --id <GROUP_ID> --xibm-tenant-i
 ```
 
 The first run after the update read 50.5 MB: a full backup of the new database object, with 105,000 rows.
-<!-- ev: new-id -->
 
 ## Step 4: Read the warnings in the console
 
@@ -104,7 +101,6 @@ The host object reports `SucceededWithWarning`. The run page gives the reason. A
 ![Protection list: the SQL group with a warning symbol, and one Warning in the counts.](../../ibm-brs/tutorials/images/B4c-1-sql-warning.png)
 
 ![Run Details of the first run: Warning, with the message Missing differential base, triggering full backup. The database shows Succeeded, 48.1 MiB read.](../../ibm-brs/tutorials/images/B4c-2-first-run-warning.png)
-<!-- ev: warnings -->
 
 ## Step 5: Add a periodic full backup to the policy
 
@@ -115,7 +111,6 @@ Add a weekly full backup to the policy. This removes the warning. Open **Policie
 The next run, after 5,000 more rows, read 25.3 MB and showed `Succeeded` with no warning, and both objects were green.
 
 ![Run Details after the change: Succeeded, both objects green, 24.1 MiB read.](../../ibm-brs/tutorials/images/B4c-4-run-no-warning.png)
-<!-- ev: periodic-full -->
 
 ## Next steps
 

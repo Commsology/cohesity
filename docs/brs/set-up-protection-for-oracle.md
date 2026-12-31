@@ -67,7 +67,6 @@ sudo ls -t /var/log/cohesity/linux_agent_exec.*INFO* | head -2
 ```
 
 The output lists two files. The newer one is the log of the restarted agent.
-<!-- ev: install -->
 
 ## Step 2: Register the host as an Oracle source
 
@@ -86,7 +85,6 @@ curl -s "https://$GUID.<REGION>.backup-recovery.cloud.ibm.com/irisservices/api/v
 ```
 
 Take the `id` of the database `FREE` as `<DB_ID>`. The agent log shows the discovery: `Fetching DBInfo for : FREE, ORACLE_HOME : /opt/oracle/product/23ai/dbhomeFree` and `Got the DBInfo successfully Num DBs: 1`. The log also holds errors about `CRS="true"` in the inventory file. They are harmless: that is the check for Oracle Grid, which a single instance does not have.
-<!-- ev: register -->
 
 ## Step 3: Create a paused protection group
 
@@ -99,7 +97,6 @@ curl -s -X POST "https://$GUID.<REGION>.backup-recovery.cloud.ibm.com/v2/data-pr
 ```
 
 `isPaused` set to `true` keeps the group from running on a schedule. `priority` sets the group's priority among runs. `sourceId` and `databaseId` name the host and the database. The answer holds the ID of the group, `storageDomainId`, a start time of 02:00 in America/Los_Angeles and SLA values of 60 minutes for an incremental run and 120 minutes for a full run. The group uses operating-system authentication, because the request gives no credentials.
-<!-- ev: group -->
 
 ## Do not start a run before the agent restarts
 

@@ -54,14 +54,12 @@ rm target.json
 ```
 
 The call returned HTTP 201. The new target showed the status `Registered`, `isWormCapable` `true`, `enableObjectLock` `true` and `wormLockInComplianceMode` `true`. The cluster accepted the key and the bucket and reports the vault as lock-capable. The `rm` removes the file, because it holds the key.
-<!-- ev: register-api -->
 
 In the console route, open **Infrastructure > External Targets** and click **Add External Target**. Keep **Purpose: Archival**, choose **Storage Type: S3Compatible** and **Storage Class: Standard**. Type the vault's name as **Bucket Name**, the us-south direct endpoint as **Endpoint**, **443** as **Port** and **us-south** as **Region**. Keep **Secure Connection (HTTPS)** and **AWS Signature Version 4**. Paste the write key into **Access Key ID** and **Secret Access Key**.
 
 Type an **External Target Name** in the fields that follow the keys. Two defaults differ from what the vault needs: **Archive Object Lock** is off, and **Encryption** is on. Switch **Archive Object Lock** on. Its **Object Lock Mode** starts at **Governance**: choose **Compliance** and type `YES` in the box. A message says that once enabled, the option cannot be disabled. Switch **Encryption** off. Keep **Compression** on and click **Register**.
 
 ![Archive Object Lock on, with the note that once enabled it cannot be disabled; Object Lock Mode Compliance with YES typed; Encryption off; Compression on](../../cyber-vault/tutorials/images/V3-2-object-lock-compliance.png)
-<!-- ev: register-console -->
 
 ## Step 2: Check the target
 
@@ -70,7 +68,6 @@ Open the target's page. It lists **Archive Object Lock** as **Enabled**, **Objec
 ![The target page: Archive Object Lock Enabled, Compression Low, Encryption Not Configured, the direct endpoint on port 443, incremental-forever archival; the Access Key ID is blurred](../../cyber-vault/tutorials/images/V3-3-target-details.png)
 
 ![External Targets list: the target with Archive Object Lock Enabled, Archival, S3Compatible, Standard, Registered, Encryption Not Configured](../../cyber-vault/tutorials/images/V3-4-target-list.png)
-<!-- ev: target-details -->
 
 ## Step 3: Create a policy that archives to the vault
 
@@ -85,7 +82,6 @@ curl -sk -X POST https://<CLUSTER>/v2/data-protect/policies -H "Authorization: B
 ```
 
 The call returned HTTP 201 with the new policy's ID. In the request, `schedule.unit` `Runs` archives every run, and `targetType` `Cloud` marks an archive target.
-<!-- ev: policy-api -->
 
 In the console route, open **Data Protection > Policies** and click **Create Policy**. The dialog opens with **Retain 2 Weeks** and **Lock 2 Weeks**. Type a name and set **Retain for** to 1 **Day**. Point at the **Lock** field and click the minus sign that appears. Click **More Options**.
 
@@ -94,7 +90,6 @@ In the console route, open **Data Protection > Policies** and click **Create Pol
 Click **Add Archive**. Do not use **Add Vault**, which is Cohesity's own vault service. The archive section fills in its own retention and a 14-day lock: with the dialog's defaults it showed **Retain 1 Month, Lock 14 Days**. After the primary copy was set to 1 day it showed 1 Week and 14 Days, and refused the lock with "Maximum value is 7". Pick the target in **Archive to**. For a target with object lock, the **Lock** field goes away and a note says that snapshots on this target cannot be deleted from Cohesity or from the storage provider interface. Set **Retain for** to 1 **Day**.
 
 ![Archive section as it opens: Archive to empty, Every Run, Retain 1 Month, Lock 14 Days](../../cyber-vault/tutorials/images/V3-6-archive-defaults.png)
-<!-- ev: policy-console -->
 
 ## Step 4: Switch off DataLock in the policy builder
 
@@ -105,7 +100,6 @@ DataLock stays on at the top of the builder after the archive lock field is remo
 The console showed "Protection Policy created." The **Policies** list showed the policy with Backup 1d, Retain 1d and Archive, and no lock symbol.
 
 ![Policies list: the policy with Backup 1d, Retain 1d, Archive and no lock symbol](../../cyber-vault/tutorials/images/V3-8-policy-created.png)
-<!-- ev: datalock -->
 
 ## Next steps
 

@@ -80,7 +80,6 @@ ssh <SSH_USER>@<SERVER_IP> 'sudo /opt/connector_agent/bin/connector_agent.sh sta
 ```
 
 The status says `connector_agent_exec is running ... and healthy.` The agent listens on `127.0.0.1:8080` only. The installer makes the user `connector_agent`. It installs to `/opt/connector_agent`, with configuration in `/etc/connector_agent` and logs in `/var/log/connector_agent`. IBM's page says to restart the Linux agent by hand after a reboot.
-<!-- ev: connector-agent-install -->
 
 ## Step 3: Claim the Connector Agent
 

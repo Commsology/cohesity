@@ -122,7 +122,6 @@ ibmcloud backup-recovery recovery list --xibm-tenant-id $T --output json | jq -r
 ```
 
 The output shows `Running` first and `Succeeded` about 12 seconds later in both CLI runs, one on each connection route.
-<!-- ev: recovery-status -->
 
 In the console route, the recovery details show the result. The recovery finished in 23 seconds.
 
@@ -137,7 +136,6 @@ ssh <SSH_USER>@<SERVER_IP> 'sudo bash -c "cd /; sha256sum -c /root/manifest-befo
 ```
 
 The output shows 503, the number of files in the list: 503 of 503 files matched. This held for both CLI runs and for the console run. After the console restore, `/data/docs` held 505 files: the 500 in the list and 5 added by the incremental backup test.
-<!-- ev: checksum -->
 
 If the count is lower than the number of lines in the list, a file is missing or changed.
 

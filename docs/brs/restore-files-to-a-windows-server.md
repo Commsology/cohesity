@@ -46,7 +46,6 @@ ssh <ADMIN_USER>@<WIN_IP> 'powershell -NoProfile -Command "Remove-Item -Recurse 
 ```
 
 Three files are left in `C:\data`.
-<!-- ev: delete -->
 
 ## Step 2: Restore the folder with the CLI
 
@@ -68,7 +67,6 @@ The recovery succeeded in 13 seconds. To read the messages of a recovery, list i
 ```bash
 ibmcloud backup-recovery recovery list --xibm-tenant-id $T --output json | jq '.recoveries[]|select(.name=="<NAME>")|.messages'
 ```
-<!-- ev: cli-restore -->
 
 ## Step 3: Restore the folder in the console
 
@@ -79,7 +77,6 @@ The console route has no path to type, so the path problem of step 2 does not ar
 ![The folder C, then data, with docs ticked: 1 Selected, docs, /C/data.](../../ibm-brs/tutorials/images/B5b-2-select-folder.png)
 
 Keep **Original Server** and **Recover to Original Path**, and click **Recover**. The recovery succeeded in 9 seconds on the first try.
-<!-- ev: console-restore -->
 
 ## Step 4: Check the files
 
@@ -90,7 +87,6 @@ Run the checksum script on the server. It compares every file in `C:\data` with 
 ```
 
 The output is `ok=503 bad=0 missing=0`: all 503 files match, none differ and none is missing.
-<!-- ev: verify -->
 
 ## Next steps
 

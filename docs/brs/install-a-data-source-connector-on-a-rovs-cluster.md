@@ -91,7 +91,6 @@ helm install brs-dsc oci://icr.io/brs-charts/brs-ds-connector-chart --version <C
 ```
 
 Helm prints `STATUS: deployed`. The first pod, `brs-dsc-brs-ds-connector-chart-0`, was `1/1 Running` after 2 minutes 34 seconds, and the second pod a few minutes later.
-<!-- ev: install -->
 
 If you run the command as copied, without the storage class, the pod stays `Pending` and its claim reports `storageclass.storage.k8s.io "ibmc-vpc-block-metro-5iops-tier" not found`. To recover, remove the release and the claim, then run step 3 again with the storage class.
 

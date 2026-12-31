@@ -44,7 +44,6 @@ getent hosts <GUID>.eu-de.backup-recovery.cloud.ibm.com
 ```
 
 The first command printed three `166.9.x.x` addresses. The second printed public IPv6 addresses beginning `2606:4700`. The Connector Agent's only connection was to a `166.9` address on port 29991. Use the region of your instance instead of `eu-de`.
-<!-- ev: before -->
 
 ## Step 2: Create the gateway
 
@@ -57,7 +56,6 @@ ibmcloud is endpoint-gateway-create --vpc <VPC> --target <CRN> --name brs-vpe \
 ```
 
 The gateway showed `pending`, then `stable` after about 20 seconds, with one address in the subnet. The private name then resolved to that address within 6 seconds. The public name did not change.
-<!-- ev: create -->
 
 In the console, go to **Infrastructure > Network > Virtual private endpoint gateways** and click **Create**. Pick the region, a name, the resource group and the VPC. The **Summary** shows USD 0.010 an hour for the gateway and USD 0.01 a GB transferred, USD 7.30 a month before data.
 
@@ -91,7 +89,6 @@ The instance's record lists the ports that a VPE serves. The `jq` command in thi
 ```bash
 ibmcloud resource service-instance <INSTANCE_NAME> --output json | jq '.[0].extensions.virtual_private_endpoints.ports'
 ```
-<!-- ev: ports -->
 
 ## Step 4: Call the API over the gateway
 
@@ -101,7 +98,6 @@ From the server, call the API at the private name. Without a token the call answ
 curl -s -H "Authorization: <IAM_TOKEN>" -H "X-IBM-Tenant-Id: <TENANT_ID>" \
   https://<GUID>.private.eu-de.backup-recovery.cloud.ibm.com/v2/alert-categories
 ```
-<!-- ev: api -->
 
 ## Step 5: Run a backup and read the agent's connection
 
@@ -113,7 +109,6 @@ ss -tn state established | grep -E '166\.9|<GATEWAY_IP>'
 ```
 
 `<GROUP_ID>` is the protection group's ID and `<GATEWAY_IP>` is the gateway's address. The 20 MB test backup succeeded in about 40 seconds. A Connector Agent that had not restarted kept its connection to the `166.9` address. A Connector Agent that had restarted, and a server that was rebooted, connected to the gateway on port 29991. After step 3 the backup succeeded with the agent's only connection on the gateway.
-<!-- ev: backup -->
 
 ## Next steps
 

@@ -59,7 +59,6 @@ Get-Service CohesityAgent; Get-NetTCPConnection -State Listen -LocalPort 50051
 ```
 
 The service `CohesityAgent` is `Running` and port 50051 listens. On Linux the agent also listens on 59999. On Windows only 50051 was seen.
-<!-- ev: win-agent-install -->
 
 ## Step 2: Install the Connector Agent
 
@@ -81,7 +80,6 @@ Get-Service ConnectorAgent; Get-NetTCPConnection -State Listen -LocalPort 8080
 ```
 
 The service `ConnectorAgent` starts and listens on `127.0.0.1:8080` only. The program is in `C:\Program Files\ConnectorAgent`, its configuration in `C:\ProgramData\ConnectorAgent` and its logs in `C:\ProgramData\ConnectorAgent\logs`. The install took 14 seconds.
-<!-- ev: win-connector-install -->
 
 ## Step 3: Claim the Connector Agent
 

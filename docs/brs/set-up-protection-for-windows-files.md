@@ -50,7 +50,6 @@ ibmcloud backup-recovery protection-source register --environment kPhysical --xi
 ```
 
 The command returns the source ID. The registration worked at the first try.
-<!-- ev: register -->
 
 In the console route:
 
@@ -61,7 +60,6 @@ In the console route:
 2. Type the server's address and click **Complete**. The console shows "Registering". After a reload about 20 seconds later, the source shows 99.3 GiB.
 
    ![Sources: two physical sources, Linux and Windows.](../../ibm-brs/tutorials/images/B3b-2-sources.png)
-<!-- ev: register-console -->
 
 ## Step 2: Create a policy that keeps backups 7 days
 
@@ -73,7 +71,6 @@ ibmcloud backup-recovery protection-policy create --xibm-tenant-id $T --name <PO
 ```
 
 `<POLICY_NAME>` is the name you give the policy. The command returns the policy, including `<POLICY_ID>`.
-<!-- ev: policy -->
 
 ## Step 3: Create a paused protection group for C:\data
 
@@ -88,7 +85,6 @@ ibmcloud backup-recovery protection-group create --xibm-tenant-id $T --environme
 ```
 
 `<GROUP_NAME>` is the name you give the group. The group answers `protectionType: kFile`. The recovery record of a snapshot of this group shows `protectionType: kVolume` on the object. That field belongs to the recovery record, not to the group.
-<!-- ev: group -->
 
 In the console route:
 
@@ -105,7 +101,6 @@ In the console route:
 4. Switch on **Pause Future Runs** and click **Protect**. Windows has one more row under **Additional Settings**: **Crash Consistent Backups**, set to Disabled.
 
 The console stores the path as `/C/data`, and the CLI shows `"includedPath":"/C/data"` with `skipNestedVolumes` true. A restore needs that form of the path. The page `/protection/protect/physical-files/create` of the console opens the full form at once, with **New Group** and **Existing Group**.
-<!-- ev: group-console -->
 
 ## Next steps
 

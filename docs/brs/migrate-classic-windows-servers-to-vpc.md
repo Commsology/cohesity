@@ -14,7 +14,6 @@ This tutorial changes the Linux run only where Windows differs. [Migrate Classic
 ![Diagram of the Windows migration: a Windows source on Classic reaches a Classic connector server, which reaches a VPC connector server, which reaches the instance. The instance restores to the Windows target in the VPC. The Tool server on Classic starts the run.](images/migrate-windows.drawio.svg)
 
 [Download the editable diagram](images/migrate-windows.drawio.svg). Bold items are created by the tool. The grey Tool server is built before the tool starts. Callout 1 is the Windows source and its `D:` drive (steps 1 and 2). Callout 2 is the Classic connector server and callout 3 the VPC connector server (steps 3 and 4). Callout 4 is the Windows target and its `E:` drive (steps 1 and 4). Callout 5 is the instance, which runs one backup and one restore (step 4).
-<!-- ev: diagram -->
 
 ## Before you begin
 

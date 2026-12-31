@@ -75,7 +75,6 @@ Compare the alerts with the failures that you know about. Table 1 shows what eac
 Table 1. Alerts raised by failures.
 
 A failed restore raised a critical alert at once. A deleted policy raised a warning, which is an audit event. A run that hangs raised no alert, even after 4 hours. `DataSourceConnectorUnhealthy` (`CE04870002`) was raised for connector agents and later resolved with "is healthy". It did not match a real outage in the test: all agents showed "connected since" the same few seconds and nothing had been touched then.
-<!-- ev: matches -->
 
 ## Step 4: Read the notification rules
 
@@ -89,7 +88,6 @@ curl -s -H "Authorization: <IAM_TOKEN>" -H "X-IBM-Tenant-Id: $T" \
 The call returned `[]`. With no rule, no email or webhook is sent for any alert. In the console, **System > Health > Notification Settings** says "No Notification Rules." Click **Add Alert Notification Rule**. The form has a name, **When** (alert category, severity and name, each All by default) and **Send Alert Notification via**, whose only choice is **Webhook**. The form was opened and cancelled, so no rule was saved. The console cannot send mail.
 
 ![Add Alert Notification Rule: Rule Name; When: Alert Category, Alert Severities, Alert Name; Send Alert Notification via: Webhook only.](../../ibm-brs/tutorials/images/B7h-3-rule-webhook-only.png)
-<!-- ev: rules -->
 
 ## Next steps
 

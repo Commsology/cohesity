@@ -76,7 +76,6 @@ ibmcloud backup-recovery protection-group-run list --id <GROUP_ID> --xibm-tenant
 ```
 
 The output shows the status of the run, its start and end times, and its statistics. Check `status` first. A full backup that read 97.1 MB took 59 to 63 seconds on the CLI route and 34 seconds on the console route. About 98 to 100 MB was sent.
-<!-- ev: full-run -->
 
 In the console route, click the group name to see its runs, and a run to see its details. The console labels the first run "Incremental" too, although it read every file.
 
@@ -106,7 +105,6 @@ Run the group again as in step 1. Read the result as in step 2. Table 1 compares
 Table 1. What each run read and how long it took.
 
 The incremental runs read only the changed files: 3.2 to 5.9 MB, against 97.1 MB for a full run. The amount read for a comparable change varied between runs. In the console run, the second backup sent 5.6 KB, and the run details showed 8 of 512 entities changed.
-<!-- ev: incremental-runs -->
 
 Each backup is kept for the retention of the policy. With a 7-day policy, the run details show a snapshot expiry 7 days after the run.
 
@@ -124,7 +122,6 @@ ibmcloud backup-recovery protection-group-run perform-action --id <GROUP_ID> --x
 ```
 
 The same command with only the run ID failed with the message "Task Id must be specified for cancellation." With both IDs it succeeded, and the run then showed `Failed`.
-<!-- ev: cancel -->
 
 Start a new run. It ran normally once the agent had restarted.
 

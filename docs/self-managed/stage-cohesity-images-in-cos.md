@@ -66,7 +66,6 @@ Each Cohesity file has a public link in the pattern `https://www.downloads.cohes
 Table 1. The 7.4.1 files, their sizes and their SHA-256 values.
 
 The IBM image is item `M16N2EN`, a file named `cohesity-kvm-robo-7.4.1_xx.qcow2` of 45,257,654,272 bytes. Its SHA-256 is the Virtual Robo KVM value in Table 1, so IBM ships Cohesity's image unchanged. Rename it `cohesity-kvm-robo-7.4.1_release-20260723_91509e0b.qcow2` when you upload it.
-<!-- ev: links -->
 
 The Cohesity page also lists a 7.4.1 upgrade package, the Hybrid Extender OVA, the Data Source Connector images and the Datamover and DataProtect Plugin images for OpenShift. [Download Cohesity images](download-cohesity-dataprotect-images.md) lists their links.
 
@@ -105,7 +104,6 @@ rclone copyto robo.sha256 cos:<IMAGES_BUCKET>/defender-2.2.1/cohesity-kvm-robo-7
 The script has no `set -x`. A script that runs with `set -x` writes every command, including the key and the link, to its log. The endpoint `s3.eu-de.cloud-object-storage.appdomain.cloud` is the one for a bucket in `eu-de`. Use the endpoint of your bucket's region.
 
 The 120 GB boot volume holds one 45 GB image at a time. For a second file, repeat the `aria2c`, `sha256sum` and `rclone` lines with `rm` of the earlier file in between.
-<!-- ev: userdata -->
 
 ## Step 4: Create the worker server
 
@@ -130,7 +128,6 @@ rclone ls <RCLONE_REMOTE>:<IMAGES_BUCKET>
 ```
 
 In a run of the one-file script, the first request to the IBM link returned `dsw range test: 206`, which shows that the link works from an IBM Cloud server. `aria2c` began at 370 KiB/s and reached 3.0 MiB/s and then 9.1 MiB/s within minutes. A 45 GB Cohesity file took 45 minutes to download and upload.
-<!-- ev: speed -->
 
 ## Step 6: Check the staged images
 
@@ -142,7 +139,6 @@ rclone cat <RCLONE_REMOTE>:<IMAGES_BUCKET>/defender-2.2.1/cohesity-kvm-robo-7.4.
 ```
 
 The sizes match Table 1. The checksum of the Defender file matches the Virtual Robo KVM value, so IBM's file and Cohesity's file are the same. The `.sha256` file records the value that the worker calculated before the upload. It does not prove the object again after the upload. To check the object again, copy it from inside the VPC and run `sha256sum`.
-<!-- ev: checks -->
 
 ## Step 7: Delete the worker and its key
 

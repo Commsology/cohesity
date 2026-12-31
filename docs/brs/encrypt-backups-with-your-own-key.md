@@ -88,7 +88,6 @@ ibmcloud kp registrations -i <KP_GUID> --key-id <KEY_ID>
 ```
 
 The output shows a Resource CRN `crn:v1:bluemix:public:backup-recovery:eu-de:a/<ACCOUNT>:<NEW_GUID>::`. The new instance answers `GET /v2/data-protect/policies` with HTTP 200 and lists the four default policies. The key's entry in the Key Protect key list shows 1 resource. Check the tie with the CLI, not with the instance page. The instance page showed **Encryption: Provider managed** for this instance.
-<!-- ev: tie -->
 
 ![The new instance's Details: Active, Premium, eu-de, Encryption "Provider managed".](../../ibm-brs/tutorials/images/B7g-5-instance-page.png)
 
@@ -103,7 +102,6 @@ ibmcloud kp key enable <KEY_ID> -i <KP_GUID>
 ```
 
 Run the `curl` call every 20 seconds while the key is disabled. It answered HTTP 200 every time, and after the key was enabled. The policy list is configuration. It is not the backup data in the object store, which IBM says the key protects. The instance held no backup, so this step does not show whether a disabled key stops a backup or a restore.
-<!-- ev: disable -->
 
 ![Keys: the root key Disabled, with 1 associated resource.](../../ibm-brs/tutorials/images/B7g-6-key-disabled.png)
 

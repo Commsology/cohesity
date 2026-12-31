@@ -70,7 +70,6 @@ sudo systemctl unmask rpcbind.socket rpcbind && sudo systemctl enable --now rpcb
 ```
 
 With `rpcbind` running, the Oracle backup mounted its view at once. The cluster's list of allowed NFS clients was not needed.
-<!-- ev: servers -->
 
 ## Step 2: Check that the servers reach the cluster
 
@@ -109,7 +108,6 @@ curl -sk -X POST "https://<CLUSTER_IP>/v2/data-protect/sources/registrations" -H
 ```
 
 The API answered HTTP 201 for each registration. After registering the Oracle host, the database did not appear in the source tree call (`protectionSources?id=<ROOT>`) for several minutes. It still did not appear after the agent log said `Got the DBInfo successfully Num DBs: 1`. `GET /v2/data-protect/search/objects?environments=kOracle` listed it, with the object ID and the UUID in `globalId`.
-<!-- ev: register -->
 
 ## Step 5: Create the protection groups and run each once
 
@@ -144,7 +142,6 @@ curl -sk -X POST "https://<CLUSTER_IP>/v2/data-protect/recoveries" -H "Authoriza
 ```
 
 The command restores `/data/s4a` on the Linux server to its original path. `rec-s4a.json` names the snapshot ID and the original location. The first Oracle restore ran on an undamaged database, because the damage step failed on shell quoting. Redo the damage and the restore, and use the second result.
-<!-- ev: restores -->
 
 ## What differs from a Defender cluster
 

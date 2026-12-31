@@ -46,7 +46,6 @@ curl -s -H "Authorization: <IAM_TOKEN>" -H "X-IBM-Tenant-Id: $T" \
 ```
 
 Each line shows the source ID, its name, and for each agent its ID, version and upgradability. All three agents in the test showed the version `7.3.12_release-20260713_2e7241a2` and `kCurrent`. Use the `eu-de` in the address for an instance in Frankfurt; use your instance's region otherwise.
-<!-- ev: versions -->
 
 ## Step 2: Make an upgrade task
 
@@ -58,7 +57,6 @@ ibmcloud backup-recovery agent-upgrade-task create --xibm-tenant-id $T --name up
 ```
 
 The reply shows a task ID and the status `Scheduled`. The reply carries the name `create_upgrade_task` and the description "Selective agent upgrade via CreateUpgradeTask API", not the name and description you gave.
-<!-- ev: create -->
 
 ## Step 3: Read the task result
 
@@ -69,7 +67,6 @@ ibmcloud backup-recovery agent-upgrade-task list --xibm-tenant-id $T --output js
 ```
 
 The task showed `Scheduled` until about a minute after its start time. Then the task showed `Failed` and the agent showed `Skipped` with `kIneligible` and the message "The agent entity was marked nonupgradable." The agent process and the installed package did not change.
-<!-- ev: result -->
 
 ## Step 4: Find Upgrade Agent in the console
 
@@ -78,7 +75,6 @@ Open **Data Protection > Sources**. The **Agents** summary at the top shows **Er
 ![Sources: Agents 0 Errors, 0 Upgradable, 4 Deployed; a Linux source's menu with Upgrade Agent greyed out.](../../ibm-brs/tutorials/images/B7e-1-upgrade-greyed.png)
 
 The console offers an upgrade only when **Upgradable** is greater than 0. It does not make the task that step 2 makes for an agent that is already current. What **Upgrade Agent** does when it is active was not tested.
-<!-- ev: console -->
 
 ## Next steps
 

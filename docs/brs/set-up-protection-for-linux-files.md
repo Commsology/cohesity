@@ -53,7 +53,6 @@ ibmcloud backup-recovery protection-source register --environment kPhysical --xi
 ```
 
 The command returns the source ID, with `authenticationStatus` at `Pending`. On a connector server it showed `Finished` 6 seconds later. A registration that ran before the connector had finished joining failed once with "Cannot find a valid connector for tenant". It worked about 2 minutes later. With a Connector Agent the first attempt worked.
-<!-- ev: register-cli -->
 
 In the console route:
 
@@ -66,7 +65,6 @@ In the console route:
    ![Register Physical Server, step 2: the server address in Hostname or IP Address.](../../ibm-brs/tutorials/images/B3a-2-source-address.png)
 
    ![Sources: one physical source, not protected, 99.9 GiB.](../../ibm-brs/tutorials/images/B3a-3-source-registered.png)
-<!-- ev: register-console -->
 
 ## Step 2: Create a policy that keeps backups 7 days
 
@@ -80,7 +78,6 @@ ibmcloud backup-recovery protection-policy create --xibm-tenant-id $T --name <PO
 ```
 
 The command returns the policy, including `<POLICY_ID>`. `useDefaultBackupTarget` sends the backup to the instance's own storage.
-<!-- ev: policy -->
 
 In the console route:
 
@@ -95,7 +92,6 @@ In the console route:
 The console saves the policy as "Retain 1w" with no lock. The CLI shows the retention as `{"duration":1,"unit":"Weeks"}`.
 
 ![Policies: a daily policy with Backup 1d and Retain 1w, and no lock symbol.](../../ibm-brs/tutorials/images/B3a-6-policy-list.png)
-<!-- ev: policy-console -->
 
 ## Step 3: Create a paused protection group for /data
 
@@ -110,7 +106,6 @@ ibmcloud backup-recovery protection-group create --xibm-tenant-id $T --environme
 ```
 
 `includedPath` is the folder to protect. `skipNestedVolumes` set to `false` includes volumes mounted inside it. `performSourceSideDeduplication` set to `false` leaves deduplication to the service. The data in the test had no hard links.
-<!-- ev: group -->
 
 In the console route:
 
@@ -129,7 +124,6 @@ In the console route:
    ![Protection: a group of type Physical Files with the policy and the status Paused.](../../ibm-brs/tutorials/images/B3a-10-group-paused.png)
 
 The CLI shows the group with `isPaused` true, `kFile`, the path `/data` and source-side deduplication off.
-<!-- ev: group-console -->
 
 ## Next steps
 

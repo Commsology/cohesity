@@ -77,7 +77,6 @@ curl -s -w '\nHTTP %{http_code}\n' -X POST https://solutions.private.cloud-objec
 ```
 
 The call returned HTTP 202 with the status `provisioning`. The service adds `-vault-` and the first 8 characters of the vault ID to the name you give, so `<VAULT_NAME>` differs from `<VAULT_PREFIX>`.
-<!-- ev: create-call -->
 
 These fields have rules:
 
@@ -96,7 +95,6 @@ Leave **Time-based write restrictions** off. Under **Context-based restrictions*
 ![Add Context-based restrictions: VPC chosen](../../cyber-vault/tutorials/images/V2-3-create-network-vpc.png)
 
 **Encryption** has no choice: IBM creates and rotates FIPS 140-2 Level 3 certified keys. Tick the licence agreement and click **Create**. The console showed "now provisioning".
-<!-- ev: console-create -->
 
 ## Step 3: Wait until the vault is active
 
@@ -107,7 +105,6 @@ curl -s -H "Authorization: Bearer $TOK" https://solutions.private.cloud-object-s
 ```
 
 The status read `provisioning` at 8 and 19 seconds after the request and `active` at about 30 seconds. The console showed **Active** on the next refresh, about 20 seconds after the create. A status of `failed` within 17 to 40 seconds, with no error text, means that the account is not on the allow list. [Get access to the IBM Cloud Object Storage Cyber Vault Beta](get-access-to-the-cyber-vault-beta.md) covers it.
-<!-- ev: active -->
 
 ## Step 4: Read the vault's endpoints and keys
 
@@ -118,7 +115,6 @@ curl -s -H "Authorization: Bearer $TOK" https://solutions.private.cloud-object-s
 ```
 
 The active vault had `credential_mode` `auto_hmac`, a private endpoint `https://<VAULT_NAME>.s3.private.us-south.cloud-object-storage.appdomain.cloud` and a direct endpoint on `s3.direct.us-south`. Its retention was stored as asked, 0, 0 and 1 days in that run, and its network limits were the VPC and the IP range that the request named. A `bucket-head` request from a workstation outside the allowed network returned HTTP 403, which is the expected result.
-<!-- ev: active-vault -->
 
 The vault creates two service keys on the Object Storage instance, named `<VAULT_NAME>-write-key` and `<VAULT_NAME>-read-key`. Read them with `ibmcloud resource service-key <VAULT_NAME>-write-key` and never print them in a shared place. In the console, click the vault's name. The page shows the endpoints, **Object lock default retention period**, **CBR Enabled**, the network restrictions and the two **Access Credentials**, each behind **View credential**. Give the write key to the backup cluster and keep the read key apart.
 
@@ -141,7 +137,6 @@ curl -sI -o /dev/null -m 10 -w '%{http_code} %{time_total}s\n' https://s3.direct
 Table 1. Header-only requests to the us-south endpoints.
 
 Use the direct endpoint from the VPC. A TCP connect from the VPC to `us-south` took about 125 ms. The vault name in the second column was that of a vault that was never made active, so its 403 shows only that the name resolves.
-<!-- ev: reach -->
 
 ## Next steps
 

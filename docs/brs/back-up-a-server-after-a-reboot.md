@@ -49,7 +49,6 @@ ibmcloud backup-recovery connector-agent list --tenant-id $T --xibm-tenant-id $T
 ```
 
 The first command prints `active`. The second prints `connector_agent_exec is not running.` The `jq` line prints `false` for the server. SSH answered 43 seconds after the reboot command in the test.
-<!-- ev: linux-reboot -->
 
 IBM's own page states this behaviour: "The Linux Agent must be restarted manually each time the source is rebooted."
 
@@ -62,7 +61,6 @@ ssh <SSH_USER>@<LNX_IP> 'sudo /opt/connector_agent/bin/connector_agent.sh start'
 ```
 
 Agent version 7.3.12 and agent version 7.3.13 both behaved this way. The console has no page that shows the state of a Connector Agent. **System > Data Source Connections** lists only connector servers. Only the CLI shows `isConnected`.
-<!-- ev: linux-start -->
 
 ## Step 3: Reboot the Windows server and check the agents
 
@@ -74,7 +72,6 @@ Get-Service CohesityAgent,ConnectorAgent,MSSQLSERVER
 ```
 
 Run `Get-Service` after the server answers again. `CohesityAgent` and `ConnectorAgent` show `Running`. The Connector Agent connected 22 to 28 seconds after the reboot command.
-<!-- ev: windows-reboot -->
 
 `MSSQLSERVER` showed `Stopped` for the first two minutes. Its start type is `Automatic (Delayed Start)`. Read the start type with `sc.exe`. `START_TYPE` shows `AUTO_START (DELAYED)`. Windows starts such a service about two minutes after boot, and 2 minutes 23 seconds was measured. Check your database services after a reboot.
 

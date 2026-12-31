@@ -84,7 +84,6 @@ Register through the API, using the request shape from Cohesity's Python SDK, br
 - `endPoint` and `region` are the endpoint and region of your bucket.
 
 The cluster accepted this request, and `isWormCapable` was `true`. A deleted target's name stays reserved, so registering the same name again gives "Duplicate vault name".
-<!-- ev: register-s3 -->
 
 ## Step 2: Choose the lock mode
 
@@ -98,7 +97,6 @@ Object lock was tested directly against COS with a Writer HMAC key.
 Table 2. How COS handles each object lock mode.
 
 With governance mode, a key with enough rights can delete locked backups. Compliance mode held through Cohesity as well. An early delete of one locked chunk version, with the Writer key, returned `403 AccessDenied` ("Access Denied because object protected by object lock") both without and with the bypass header, and the version was still there afterwards. For a cyber vault, register with `wormLockInComplianceMode: true`. Use governance mode only where test data must be cleaned up.
-<!-- ev: lock-modes -->
 
 ## Step 3: Register COS as the native IBM type
 
@@ -198,7 +196,6 @@ This sequence was run on 7.4.1 with an unencrypted target, from a one-node clust
 5. Restore by download. `GET /v2/data-protect/objects/<ID>/snapshots` returns two snapshots for the run. Use the one whose `externalTargetInfo.targetId` is the new target. Then `POST /v2/data-protect/recoveries/download-files-folders` with `{"name":"<NAME>","object":{"snapshotId":"<id>"},"filesAndFolders":[{"absolutePath":"<PATH>","isDirectory":false}]}`. Setting `recoveryAction: DownloadFilesAndFolders` inside `physicalParams` of `POST /v2/data-protect/recoveries` is refused. Fetch the result with `GET /v2/data-protect/recoveries/<id>/downloadFiles`, which returns a zip.
 
 The restore of a 1 GiB file took 3 min 35 s, and the server fetched the zip in 12.3 s. The vault report showed 1.44 GB transferred, the cluster's receive counter rose by 1.47 GB within 17 seconds, and the SHA-256 of the downloaded file matched the source. A restore on a cluster that has none of the blocks reads the archive from COS, and the file is correct. Cohesity read 1.29 times the bytes held in the bucket, and the cause was not checked. A restore back to the source host from the second cluster, and CloudRetrieve of the native IBM type, were not tested.
-<!-- ev: cloudretrieve -->
 
 ## From a customer's own data centre
 

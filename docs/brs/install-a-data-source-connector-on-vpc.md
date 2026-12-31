@@ -61,7 +61,6 @@ ssh <SSH_USER>@<SERVER_IP> 'sudo systemctl is-active cohesity-agent; sudo ss -lt
 ```
 
 The installer file is about 91 MB. The check prints `active`, and the agent listens on 50051 and 59999. Without `lsof` and `wget`, `rpm` stopped with "Failed dependencies".
-<!-- ev: agent-install -->
 
 ## Step 2: Create the connection
 
@@ -112,7 +111,6 @@ ibmcloud is instance-create <NAME> <VPC> <ZONE> bx2-4x16 <SUBNET> \
 ```
 
 The connector's web page answered about 1.5 to 2 minutes after the create. The key you attach gives no login: SSH to the connector is refused.
-<!-- ev: connector-create -->
 
 ## Step 4: Claim the connector
 
@@ -124,7 +122,6 @@ A new connector has the login `admin` with the password `admin`, and that defaul
 ![The connector setup page: DHCP network settings, DNS, NTP, Domain Names cloud.ibm.com, a connector name, and an empty Connection Claim Token marked Required.](../../ibm-brs/tutorials/images/B2a-5-connector-setup.png)
 
 Instead of the browser, a script drove a headless Chrome through the same page. The page sends a login, a password change, a save of the setup page and then `POST /v2/data-source-connector/registration` with the token, which answers 204. A plain `curl` replay of these calls was not tried.
-<!-- ev: claim -->
 
 ## Step 5: Check that the connector is connected
 

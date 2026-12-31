@@ -48,7 +48,6 @@ Q "SELECT COUNT(*) FROM sys.databases WHERE name='labdb'"
 ```
 
 The second statement returns 0.
-<!-- ev: drop -->
 
 ## Step 2: Restore the database with the CLI
 
@@ -68,7 +67,6 @@ ibmcloud backup-recovery recovery list --xibm-tenant-id $T --output json | jq -r
 ```
 
 The recovery succeeded in 23 seconds.
-<!-- ev: cli-restore -->
 
 ## Step 3: Check the database
 
@@ -80,7 +78,6 @@ after:  100000,1393371002
 ```
 
 The row count and checksum match.
-<!-- ev: check -->
 
 ## Step 4: Restore the database in the console
 
@@ -95,7 +92,6 @@ The console route restores the same way. Drop the database again first, as in st
 ![Targets: Overwrite Original Database chosen, with the warning. WITH RECOVERY is on.](../../ibm-brs/tutorials/images/B5c-3-overwrite.png)
 
 The row count and checksum of the restored database matched `labdb-before.txt`: `100000,843702434` before and after.
-<!-- ev: console-restore -->
 
 ## Step 5: Put the protection group back on the database
 
@@ -110,7 +106,6 @@ To fix it, open the menu of the group and click **Edit**. The Edit page says wha
 ![Edit Protection: the warning that protected objects are missing from the source, with 0 Microsoft SQL Objects.](../../ibm-brs/tutorials/images/B5c-6-edit-missing.png)
 
 ![Edit Protection: labdb ticked again, with 1 Microsoft SQL Object.](../../ibm-brs/tutorials/images/B5c-7-reselect-db.png)
-<!-- ev: new-id -->
 
 ## Next steps
 

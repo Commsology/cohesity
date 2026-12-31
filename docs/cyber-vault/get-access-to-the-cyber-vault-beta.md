@@ -44,7 +44,6 @@ In the description, give IBM's template fields: the account ID, the use case (an
 
 An account on Basic support cannot open this case. Ask your IBM representative to request access for the account instead.
 
-<!-- ev: onboarding -->
 
 ## Step 2: Grant the two Cyber Vault roles
 
@@ -56,7 +55,6 @@ ibmcloud iam user-policy-create <USER_EMAIL> --roles "Cyber Vault Manager" --ser
 ```
 
 The first command printed `policy created: <POLICY_ID> roles=Cyber Vault Reader`. A read-back showed one policy that holds both roles.
-<!-- ev: roles -->
 
 The user also needs the **Editor** or **Administrator** role on the Cloud Object Storage instance. Wait about 20 seconds after a grant before the next call.
 
@@ -73,7 +71,6 @@ curl -s -H "Authorization: Bearer $TOK" \
 Before the Reader role, the call returned HTTP 403 with `forbidden: not authorized to list cyber vaults in account`. After the role, it returned HTTP 200 with `{"count":0,"vaults":[]}`.
 
 A 200 answer proves only that the role works. It does not prove that the account is on the allow list.
-<!-- ev: list-call -->
 
 ## Step 4: Check the allow list with a test vault
 
@@ -96,7 +93,6 @@ ibmcloud resource service-key-delete <VAULT_NAME>-write-key -f
 ```
 
 Each command printed that the key was deleted successfully.
-<!-- ev: allow-list-check -->
 
 Two other signs are weaker than a create. An allowed account sees a **Cyber Vault** page under **Cloud Object Storage** in the console. IBM sends an onboarding email.
 

@@ -58,7 +58,6 @@ Check the registration. The four checks `kAreSQLInstancesRunning`, `kCheckServic
 curl -s "https://<GUID>.<REGION>.backup-recovery.cloud.ibm.com/irisservices/api/v1/public/protectionSources/registrationInfo?ids=<SOURCE_ID>" \
   -H "Authorization: Bearer $TOK" -H "X-IBM-Tenant-ID: $T" | jq '.rootNodes[].registrationInfo.registeredAppsInfo'
 ```
-<!-- ev: register -->
 
 In the console route:
 
@@ -73,7 +72,6 @@ In the console route:
 A separate **Microsoft SQL** section appears in **Sources**. After a reload about 30 seconds later it showed 181.6 MiB. The console registers SQL in its own step, so the `registration-update` problem does not arise.
 
 ![Sources: Physical (2), both protected, and Microsoft SQL (1) at 181.6 MiB.](../../ibm-brs/tutorials/images/B3c-3-sql-registered.png)
-<!-- ev: register-console -->
 
 ## Step 2: Find the database
 
@@ -88,7 +86,6 @@ curl -s "https://<GUID>.<REGION>.backup-recovery.cloud.ibm.com/irisservices/api/
 ```
 
 The output lists the SQL Server root (`MS SQL Servers`), the instance `MSSQLSERVER`, the system databases `master`, `model` and `msdb`, and your database. Take the `id` of your database as `<DB_ID>`. In the console route, step 3 shows the same tree.
-<!-- ev: find-db -->
 
 ## Step 3: Create a paused protection group for the database
 
@@ -104,7 +101,6 @@ ibmcloud backup-recovery protection-group create --xibm-tenant-id $T --environme
 `<GROUP_NAME>` is the name you give the group. `numStreams` is the number of parallel backup streams. `backupSystemDbs` set to `false` leaves out the system databases. `fullBackupsCopyOnly` set to `false` lets the full backups take part in the SQL Server backup chain.
 
 **A group points at the ID of the database.** If the database is dropped and restored, its ID changes and the group stops protecting it. [Restore SQL Server with IBM Cloud Backup and Recovery](restore-sql-server.md) shows the effect.
-<!-- ev: group -->
 
 In the console route:
 
@@ -119,7 +115,6 @@ In the console route:
 3. Name the group and pick the policy. In **More Options**, switch on **Pause Future Runs**. Click **Protect**. The form also shows **Number of Streams** at 3 and **Make Full Backups Copy-only** Off. **Run Incremental On Log Chain Break** and **Auto-protect New DB's During Log** are off by default.
 
    ![Protection: the SQL group of type Microsoft SQL, Paused.](../../ibm-brs/tutorials/images/B3c-6-groups.png)
-<!-- ev: group-console -->
 
 ## Add a periodic full backup to the policy
 

@@ -64,7 +64,6 @@ Table 1. Restores from the vault on the cluster that wrote the archive.
 In the console route, open **Recoveries > Recover > Files or Folders**, search for the folder and tick it. The selection says **From: Local**. Click the pencil, then the cloud icon whose tooltip is the vault target, and click **Select Recovery Point**. Choose **Recover To Original Server**, **Overwrite: No**, and start. The restore succeeded in 2 min 27 s, and 503 of 503 files matched.
 
 ![Recovery Succeeded](../../cyber-vault/tutorials/images/V5-2-recovery-succeeded.png)
-<!-- ev: mode1 -->
 
 ## Step 3: Point the server agents at the second cluster
 
@@ -77,7 +76,6 @@ curl -sk -X POST "https://<CLUSTER2>/v2/data-protect/sources/registrations" -H "
 ```
 
 The first command is for Linux, with the package file from the second cluster. The second command registers a Windows server with SQL Server on the second cluster. `forceRegister` `true` registers a server that another cluster already holds. The registration succeeded, and the Windows source got a new source ID, as did the SQL objects.
-<!-- ev: agents -->
 
 ## Step 4: Find and download the archive on the second cluster
 
@@ -90,7 +88,6 @@ curl -sk -X POST "https://<CLUSTER2>/v2/data-protect/remoteVaults/restoreTasks" 
 ```
 
 The search job lists the archived groups. The `restoreTasks` call, with the type `CloudRetrieve`, downloads the group. A second CloudRetrieve of a group that was already downloaded failed. The downloads took about 4 min for Windows files, about 1.5 min for SQL Server and about 20 min for Linux files.
-<!-- ev: retrieve -->
 
 ## Step 5: Restore to a new source on the second cluster
 
@@ -110,12 +107,10 @@ curl -sk -X POST "https://<CLUSTER2>/v2/data-protect/recoveries" -H "Authorizati
 Table 2. Restores on the second cluster.
 
 The Oracle restore ran 30 minutes on the second host and stopped at the control file step of RMAN. Cancel a stalled restore with `POST /v2/data-protect/recoveries/<ID>/cancel`, which returned HTTP 204. The Oracle restore needed the same SID (`FREE`), Oracle software on the target but no `FREE` database there, an existing `dbFilesDestination` folder, and `rpcbind` unmasked. A restore with the SID `FREEB` failed.
-<!-- ev: mode2 -->
 
 ## Step 6: Find the archive with only the read key
 
 Add the vault to the second cluster as a new target that holds only the read key. A search then lists all five archived groups in under 60 seconds, so a cluster with only the read key finds every archive. The download and restore with the read key were not run on this cluster, because the groups were already downloaded. The same flow rebuilt Linux files on a new cluster from the vault alone in 41 minutes. To finish this step for every workload, use a third cluster.
-<!-- ev: mode3 -->
 
 ## Step 7: Put the servers back under the first cluster
 
@@ -126,7 +121,6 @@ sudo cp /etc/cohesity-agent/agent.cfg.rpmsave /etc/cohesity-agent/agent.cfg && s
 ```
 
 The Windows commands are two DELETE calls: `DELETE /v2/data-protect/protection-groups/<GROUP_ID>?deleteSnapshots=false` and `DELETE /v2/data-protect/sources/registrations/<SOURCE_ID>`. The new Windows source has a new ID, and the new groups are paused.
-<!-- ev: put-back -->
 
 ## Next steps
 

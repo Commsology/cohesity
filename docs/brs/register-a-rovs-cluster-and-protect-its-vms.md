@@ -65,7 +65,6 @@ The commands create the service account, the cluster role binding and the secret
 ```bash
 oc get secret brs-sa-token -n default -o jsonpath='{.data.token}' | base64 -d | pbcopy
 ```
-<!-- ev: token -->
 
 ## Step 2: Register the cluster as a source
 
@@ -92,7 +91,6 @@ Register the cluster so that the service can read its namespaces and VMs.
    ![Sources: the Kubernetes source, not protected, 340 GiB.](../../ibm-brs/tutorials/images/B3e-5-registered.png)
 
 Registration failed with "already registered" when another Cohesity cluster registration owned the endpoint, and with `KInternalError: Encountered HTTP connection error` when the connection had no connectors. Check that the connection lists connectors before you register.
-<!-- ev: register -->
 
 ## Step 3: Check the agent on the cluster
 
@@ -103,7 +101,6 @@ oc get ns | grep brs-backup-agent
 ```
 
 The output shows a namespace `brs-backup-agent-<UUID>`. It holds the Deployment `velero` and the DaemonSet `cohesity-dm` with 3 pods, one for each worker.
-<!-- ev: agent -->
 
 ## Step 4: Refresh the source so it lists a new namespace
 
@@ -122,7 +119,6 @@ ibmcloud backup-recovery protection-source list --id <SOURCE_ID> --xibm-tenant-i
 ```
 
 The output lists the namespace as `kNamespace`, the VMs, their PVCs and the vTPM state volume of a Windows VM, each with an `id`. Take the namespace ID as `<NAMESPACE_ID>` and the VM ID as `<VM_ID>`.
-<!-- ev: refresh -->
 
 ## Step 5: Create a paused protection group for one VM
 
@@ -157,7 +153,6 @@ ibmcloud backup-recovery protection-group create --xibm-tenant-id $T --environme
 ```
 
 `<GROUP_NAME>` is the name you give the group. The CLI prints a warning, "There is an unsupported field in JSON flag 'kubernetes-params': '#.sourceId'", and still creates the group. The group has `sourceId` set. The policies Gold, Silver and Bronze carry a Compliance data lock of 1 week to 30 days, so their backups cannot be deleted before the lock ends. The policy used in the test had no lock.
-<!-- ev: group -->
 
 ## Next steps
 

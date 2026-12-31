@@ -169,7 +169,6 @@ cd /data && sudo find random -type f -exec sha256sum {} + | sort -k2 | sudo tee 
 | Incremental, same region | 407 s | 64.43 GB | 2.82 GB | 158 MB/s |
 
 Table 1. What each run read and sent.
-<!-- ev: runs -->
 
 An incremental run does not read only the changes. It read every disk in full, as the full run did. Only the data sent fell, to 5.5 GB and 2.8 GB, because the service stores only what it does not already hold. That is why the incremental run was shorter but not short. The service has no changed-block tracking for these VMs in these runs. The same-region runs were 2.8 times faster to read, but they used one VM and two disks, so the speeds are not a like-for-like comparison.
 
@@ -191,7 +190,6 @@ echo "zero=$z nonzero=$e"
 ```
 
 On a healthy RHEL 9 VM the count `zero` is 0; after the restart it printed `zero=0 nonzero=1734`. If `zero` is not 0, stop and start the VM with `virtctl stop` and `virtctl start`.
-<!-- ev: zeros -->
 
 ## Step 7: Check that the backup left the cluster as it was
 
@@ -210,7 +208,6 @@ Two readings can mislead:
 
 - The VRG condition `ClusterDataProtected` goes `False` for about 15 seconds every 5 minutes, in the disaster recovery capture cycle. A single reading is not a valid check. Read it again every 10 seconds until it shows `True`.
 - When a restore makes a new namespace, OLM copies the cluster-wide operators' CSVs into it. That is not a change by the service.
-<!-- ev: undisturbed -->
 
 ## Why a backup to another region is slow
 
@@ -225,7 +222,6 @@ A copy from the cluster's region to a service in another region ran at the netwo
 | Download, 10 streams | 30.8 MB/s | 368.0 MB/s |
 
 Table 2. Transfer rates from a worker to Object Storage in each region.
-<!-- ev: network -->
 
 The full backup sent 45.1 GB in 2,443 s, about 18 MB/s, which is close to the one-stream upload rate to the far region. The incremental run sent only 5.5 GB, so distance did not limit it: it took 1,357 s because it read all 128.86 GB at 95 MB/s.
 

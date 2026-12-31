@@ -86,7 +86,6 @@ ibmcloud resource service-instance <INSTANCE_NAME> --output json | jq -r '.[0]|[
 ```
 
 The first column shows `provisioning` while the service creates the instance and `active` when it is ready. The instance was `active` at the first check after 5 minutes 26 seconds in one CLI run, and after 14 minutes in another. In the console route it was `active` within 3 minutes 22 seconds. The time varies.
-<!-- ev: order-active -->
 
 The instance page shows "Provider managed" for an instance with your own key too. The label does not prove that the switch was off.
 
@@ -108,7 +107,6 @@ ibmcloud backup-recovery config set connector-service-url https://$GUID.<REGION>
 ```
 
 Check that `echo $T` ends with a slash.
-<!-- ev: config -->
 
 ## Step 4: Look at the starting state of the instance
 
@@ -119,7 +117,6 @@ ibmcloud backup-recovery data-source-connection list --xibm-tenant-id $T --outpu
 ```
 
 The output shows `{}`: the instance has no connections yet.
-<!-- ev: starting-state -->
 
 List the policies.
 
@@ -128,7 +125,6 @@ ibmcloud backup-recovery protection-policy list --xibm-tenant-id $T --output jso
 ```
 
 The output lists four policies: Gold, Silver, Bronze and Basic. Basic runs daily and keeps each backup 30 days, with no data lock. Gold, Silver and Bronze carry a data lock equal to their retention: Gold 1 week, Silver 2 weeks and Bronze 30 days. A backup made with one of those policies cannot be deleted until its lock ends. Use Basic, or a policy of your own, for a test.
-<!-- ev: policies -->
 
 In the console route:
 

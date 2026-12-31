@@ -57,7 +57,6 @@ ibmcloud backup-recovery protection-group-run list --id <GROUP_ID> --xibm-tenant
 ```
 
 The full backup read 96.4 MB in 506 files, sent 97.7 MB, and took 58 seconds.
-<!-- ev: full-run -->
 
 ## Step 2: Change the data and run an incremental backup
 
@@ -81,7 +80,6 @@ Run the group again with the `protection-group-run create` command of step 1, an
 Table 1. What each run read and how long it took, with the CLI.
 
 The incremental run read only the changed files: 3.2 MB against 96.4 MB for the full run. A similar change on a Linux server read 5.9 MB, and the reason for the difference was not found.
-<!-- ev: incremental-runs -->
 
 ## Step 3: Run both backups in the console
 
@@ -90,7 +88,6 @@ Run the same two backups from the console. Open **Protection**, open the menu of
 Click the group name to see its runs. In the console, the first run read 96.4 MB in 31 seconds. After the six new files, the second run read 3.2 MB in 18 seconds.
 
 ![Group Details of the Windows group: a run of 32 seconds that read 92 MiB, and a run of 18 seconds that read 3 MiB.](../../ibm-brs/tutorials/images/B4b-1-runs.png)
-<!-- ev: console-runs -->
 
 ## Next steps
 

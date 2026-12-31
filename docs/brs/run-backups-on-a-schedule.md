@@ -83,7 +83,6 @@ Open the group's **Runs**, or list the runs as in step 2 of the back-up page. Th
 Table 1. Scheduled runs of the 5-minute policy.
 
 The gaps were under 5 minutes in both routes. The group still showed a start window of 02:00 America/Los_Angeles after the CLI update, but the runs did not wait for it.
-<!-- ev: runs -->
 
 ![Group Details: the group on the 5-minute policy, with incremental runs at 2:16pm, 2:21pm and 2:25pm.](../../ibm-brs/tutorials/images/B7d-3-scheduled-runs.png)
 
@@ -97,7 +96,6 @@ ibmcloud backup-recovery protection-policy delete --id <POLICY_ID_5MIN> --xibm-t
 ```
 
 Give the same object list as in step 2 where the command shows `...`. In the console, **Edit** the group, pick the original policy, switch **Pause Future Runs** on and click **Save**. Then open the test policy's menu in **Policies**, click **Delete** and confirm. `protection-group list` shows the group paused on the original policy, and the console shows "Protection Policy deleted". No run started after the save. The **Policies** list showed the old group count until the page was reloaded.
-<!-- ev: restore -->
 
 ## Next steps
 

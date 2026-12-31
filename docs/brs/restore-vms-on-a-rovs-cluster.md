@@ -95,7 +95,6 @@ Table 1 shows the restore times.
 | One VM, original namespace (console) | Same region | 64.4 GB | 330 s | about 190 MB/s |
 
 Table 1. Restore durations. Speed is the size of the disks divided by the duration.
-<!-- ev: restore-times -->
 
 The restore speed to a far region sits at the download rate between the regions, about 31 MB/s. A service in the cluster's own region restored about six times faster.
 
@@ -117,7 +116,6 @@ On the Windows VM, run a script in the guest that hashes the 20 files and compar
 Both VMs were `Ready` with `oc get vmi`. The Linux VM's serial console reached the login prompt, and the Windows VM's guest agent connected. The restored Windows VM booted although its sysprep CD was restored with it. In the console route, the same check on the single Linux VM gave manifest 2 and 20 of 20 matching files, and the check from the backup page found no file that reads as zeros.
 
 ![Recoveries: both namespace recoveries Succeeded, 5m 30s and 5m 43s.](../../ibm-brs/tutorials/images/B5e-5-both-succeeded.png)
-<!-- ev: restore-check -->
 
 ## Step 4: Restore into the original namespace from the older backup
 
@@ -140,7 +138,6 @@ Click **Next: Recover Options**, click the pencil on **Rename** and clear **Add 
 The recovery ended `Succeeded`. The VM came back with the labels `velero.io/backup-name` and `velero.io/restore-name`, and was `Running` with its console at the login prompt. The Windows VM kept running through the restore.
 
 Hash the files as in step 3. The manifest on the restored disk was manifest 1, not manifest 2, and 20 of 20 files matched. The files rewritten before the later backup came back with their earlier content.
-<!-- ev: restore-original -->
 
 ## Step 5: Delete the restored copy
 

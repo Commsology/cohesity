@@ -43,7 +43,6 @@ ibmcloud backup-recovery protection-group-run create --id <GROUP_ID> --run-type 
 ```
 
 Read the run as in step 2 of the back-up page. The status stayed `Running` with `bytesRead` 0 for 3 minutes. No failure and no message appeared. The group is not damaged by this wait.
-<!-- ev: cli-wait -->
 
 In the console route, open **Protection**, open the group's menu, click **Run Now**, keep **Incremental** and click **Run Now**. The group's page shows the run as running with 0 bytes read for 6 minutes.
 
@@ -65,7 +64,6 @@ ibmcloud backup-recovery connector-agent list --tenant-id $T --xibm-tenant-id $T
 ```
 
 The agent showed `isConnected` true after 89 seconds in the CLI test, and at once in the console test. The run showed `Succeeded` about 3 minutes later in the CLI test and about 2 minutes later in the console test. The CLI run read 0 bytes, because no file had changed. The console run read 2 MiB, and the **Failed** count went back to 0.
-<!-- ev: restart -->
 
 The archival start time of the run was the time the agent came back, not the time of the request. The run did not start working until the agent returned.
 

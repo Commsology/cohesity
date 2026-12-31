@@ -42,7 +42,6 @@ curl -sk -X POST https://<CLUSTER>/irisservices/api/v1/public/protectionJobs/run
 The call returned HTTP 204 for each group. `<GROUP_ID>` is the numeric ID of the group in the v1 API. Repeat the call for every group.
 
 In the console route, open **Data Protection > Protection**, open a group and click **Run Now**. The dialog carries the policy's archive line, "Archive to the vault, Retain for 1 days", so you do not choose a target. Click **Start**.
-<!-- ev: run -->
 
 ## Step 2: Read the result of each archive
 
@@ -63,7 +62,6 @@ Data Protect archives all five workloads to the vault. Windows ran first and alo
 In the console route, three groups of 503 files each (Linux, Windows, and one SQL database of 100,000 rows) all showed Succeeded and 3 of 3 met their SLA. The runs took 10 to 11 s, and the Linux archive copy took 39 s for 92.6 MiB.
 
 ![Protection page: three groups Succeeded, 3 met SLA, local and cloud icons green](../../cyber-vault/tutorials/images/V4-2-three-groups-archived.png)
-<!-- ev: results -->
 
 ## Step 3: Back up OpenShift virtual machines from a cluster with a host name
 
@@ -75,7 +73,6 @@ curl -sk -X POST https://<CLUSTER2>/irisservices/api/v1/public/protectionJobs/ru
 ```
 
 The local backup succeeded after about 30 minutes, and it read 37.6 GB, both disks in full. The archive succeeded about 2 minutes later and sent 3.73 GB. The run made two snapshots of the same data: the local one, and the copy in the vault, whose snapshot ID ends with the vault target ID.
-<!-- ev: openshift -->
 
 ## Step 4: Check the lock dates that the vault holds
 
@@ -95,7 +92,6 @@ The vault holds the data longer than the console shows. Read the lock of every v
 Table 2. The locks of the archive objects after three runs with 1-day retention.
 
 Data Protect locks the archived data chunks for 9 to 15 days. Only the metadata follows the 1-day retention. The vault was created with a maximum lock of 3 days, and it accepted these longer locks without an error. IBM says that a vault with locked objects cannot be deleted. A delete request on a vault that held locked data was accepted, and the vault stayed in `deleting`. Read the latest lock date from the bucket and do not delete the vault before it.
-<!-- ev: lock-dates -->
 
 ## Step 5: Restore the OpenShift virtual machine from the vault copy
 
@@ -106,7 +102,6 @@ curl -sk -X POST https://<CLUSTER2>/v2/data-protect/recoveries -H "Authorization
 ```
 
 The restore succeeded in 6 min 6 s. In the restored VM, 20 of 20 files matched the manifest and the SHA-256 of the manifest was the same as on the source, as were the SHA-256 values of the two files that were compared. An OpenShift VM comes back from the vault with identical data.
-<!-- ev: openshift-restore -->
 
 ## Next steps
 
